@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>zoom</title>
+<style>html,body{margin:0;background:#111;overflow:hidden}canvas{width:1280px;height:720px;image-rendering:pixelated;display:block}</style>
+</head>
+<body>
+<canvas id="c" width="512" height="288"></canvas>
+<script src="js/util.js"></script>
+<script src="js/art.js"></script>
+<script>
+BS.art.buildAll();
+const ctx = document.getElementById('c').getContext('2d');
+ctx.fillStyle = '#181a22'; ctx.fillRect(0,0,512,288);
+function drawChar(ch, x, gy, scale, flip) {
+  ctx.save(); ctx.translate(x, gy); ctx.scale(flip ? -scale : scale, scale);
+  const pelvis = {x:0,y:-44}, lean=0.04;
+  const chest = {x: pelvis.x+Math.sin(lean)*24, y: pelvis.y-Math.cos(lean)*24};
+  const head = {x: chest.x+Math.sin(lean)*13, y: chest.y-Math.cos(lean)*13};
+  const draw=(part,jx,jy,ang,sx,sy)=>{ctx.save();ctx.translate(jx,jy);ctx.rotate(ang);ctx.scale(sx||1,sy||1);ctx.drawImage(part.c,-part.ax,-part.ay);ctx.restore();};
+  const hipL={x:pelvis.x-5,y:pelvis.y+2}, hipR={x:pelvis.x+5,y:pelvis.y+2};
+  const shL={x:chest.x-8,y:chest.y+3}, shR={x:chest.x+8,y:chest.y+3};
+  const leg=(hip,t,k,f)=>{const knee={x:hip.x+Math.sin(t)*21,y:hip.y+Math.cos(t)*21};const ankle={x:knee.x+Math.sin(t+k)*20,y:knee.y+Math.cos(t+k)*20};draw(ch.thigh,hip.x,hip.y,t);draw(ch.shin,knee.x,knee.y,t+k);draw(ch.foot,ankle.x,ankle.y,f);};
+  const arm=(sh,u,f)=>{const e={x:sh.x+Math.sin(u)*17,y:sh.y+Math.cos(u)*17};const h={x:e.x+Math.sin(u+f)*16,y:e.y+Math.cos(u+f)*16};draw(ch.armU,sh.x,sh.y,u);draw(ch.armF,e.x,e.y,u+f);return h;};
+  leg(hipL,0.18,-0.24,0.02); arm(shL,0.18,-0.35);
+  draw(ch.skirt,pelvis.x,pelvis.y+1,0);
+  draw(ch.torso,pelvis.x,pelvis.y,lean);
+  draw(ch.shoulder,shL.x,shL.y,0.2); draw(ch.shoulder,shR.x,shR.y,-0.15);
+  draw(ch.head,head.x,head.y,lean+0.02);
+  const hand=arm(shR,0.3,0.5);
+  draw(ch.weapon,hand.x,hand.y,2.25);
+  leg(hipR,-0.14,0.12,0);
+  ctx.restore();
+}
+drawChar(BS.art.chars.player, 70, 278, 2.0, false);
+drawChar(BS.art.chars.ronin, 190, 278, 2.0, false);
+drawChar(BS.art.chars.boss, 310, 278, 1.9, false);
+drawChar(BS.art.chars.ninja, 440, 278, 2.0, false);
+</script>
+</body></html>

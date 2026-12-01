@@ -1,0 +1,27 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>parts</title>
+<style>html,body{margin:0;background:#1a1d24;overflow:hidden}canvas{width:1280px;height:720px;image-rendering:pixelated}</style></head>
+<body><canvas id="c" width="512" height="288"></canvas>
+<script src="js/util.js"></script><script src="js/art.js"></script>
+<script>
+BS.art.buildAll();
+const ctx=document.getElementById('c').getContext('2d');
+ctx.imageSmoothingEnabled=false;
+const ch=BS.art.chars.player;
+function part(p,x,y,s,label){
+  ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+  ctx.drawImage(p.c,-p.ax,-p.ay);
+  ctx.restore();
+  if(label){ctx.fillStyle='#9aa';ctx.font='7px monospace';ctx.fillText(label,x-10,y-s*p.ay-3);}
+}
+part(ch.head,80,120,3.4,'HEAD');
+part(ch.torso,80,255,3.4,'TORSO');
+part(ch.armU,230,120,3.4,'ARM U');
+part(ch.armF,300,120,3.4,'ARM F');
+part(ch.shoulder,230,240,3.4,'PAULD');
+part(ch.skirt,330,240,3.4,'SKIRT');
+part(ch.thigh,430,120,3.4,'THIGH');
+part(ch.shin,480,120,3.4,'SHIN');
+part(ch.foot,440,250,3.4,'FOOT');
+part(ch.weapon,180,285,2.4,'KATANA');
+</script></body></html>

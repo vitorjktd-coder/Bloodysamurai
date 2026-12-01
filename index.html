@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#07060b">
+  <meta name="description" content="Bloody Samurai - a rain-soaked pixel martial arts slasher set in ruined Japan.">
+  <title>Bloody Samurai</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2307060b'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23b81c25'/%3E%3Cpath d='M5 26 L27 6' stroke='%23d9d2c0' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="stage">
+    <canvas id="game" width="512" height="288" aria-label="Bloody Samurai — playable game"></canvas>
+    <div id="ui">
+      <div class="top-actions">
+        <button id="btnMute" class="icon-btn" aria-label="Toggle sound" title="Sound">♪</button>
+        <button id="btnPause" class="icon-btn" aria-label="Pause" title="Pause">II</button>
+      </div>
+
+      <div id="pauseMenu" class="menu" hidden>
+        <div class="menu-card">
+          <div class="menu-kanji">休</div>
+          <h2>PAUSED</h2>
+          <p class="menu-sub">THE RAIN WAITS</p>
+          <button id="btnResume" class="menu-btn">RESUME</button>
+          <button id="btnRestart" class="menu-btn">RESTART</button>
+          <button id="btnMenuMute" class="menu-btn ghost">SOUND: ON</button>
+          <p class="menu-hint">P / ESC TO RESUME</p>
+        </div>
+      </div>
+
+      <div id="touch">
+        <div id="stick"><div id="stickKnob"></div></div>
+        <div id="touchButtons">
+          <button class="tbtn attack" data-act="attack" data-label="SLASH" aria-label="Slash">斬</button>
+          <button class="tbtn heavy" data-act="heavy" data-label="HEAVY" aria-label="Heavy attack">剛</button>
+          <button class="tbtn throw" data-act="throw" data-label="KUNAI" aria-label="Throw kunai">苦</button>
+          <button class="tbtn dash" data-act="dash" data-label="DASH" aria-label="Dash">疾</button>
+          <button class="tbtn guard" data-act="guard" data-label="GUARD" aria-label="Guard / parry">守</button>
+          <button class="tbtn special" data-act="special" data-label="MOON" aria-label="Blood Moon special">奥</button>
+        </div>
+      </div>
+
+      <div id="rotate">ROTATE YOUR DEVICE<br><span>16:9 · LANDSCAPE</span></div>
+      <div id="loading">DRAWING THE BLADE…</div>
+    </div>
+  </div>
+
+  <script src="js/util.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/fighter.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

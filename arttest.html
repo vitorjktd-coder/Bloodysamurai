@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>art test</title>
+<style>
+  html,body{margin:0;background:#000;height:100%}
+  canvas{width:1280px;height:720px;image-rendering:pixelated;display:block}
+</style>
+</head>
+<body>
+<canvas id="c" width="512" height="288"></canvas>
+<script src="js/util.js"></script>
+<script src="js/art.js"></script>
+<script>
+BS.art.buildAll();
+const bg = BS.art.buildBackground();
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+ctx.imageSmoothingEnabled = false;
+const GY = bg.groundY;
+ctx.drawImage(bg.sky, 0, 0);
+ctx.drawImage(bg.far, -80, 0);
+ctx.drawImage(bg.mid, -300, 0);
+ctx.drawImage(bg.ground, -200, 0);
+ctx.drawImage(bg.fore, 0, 0);
+
+function drawChar(ch, x, scale, flip) {
+  const g = 1;
+  const s = scale;
+  ctx.save();
+  ctx.translate(x, GY - 2);
+  ctx.scale(flip ? -s : s, s);
+  // shadow
+  ctx.fillStyle = 'rgba(0,0,0,0.5)';
+  ctx.beginPath(); ctx.ellipse(0, 2, 20, 5, 0, 0, Math.PI*2); ctx.fill();
+  const pelvis = {x: 0, y: -44};
+  const lean = 0.04;
+  const chest = {x: pelvis.x + Math.sin(lean)*24, y: pelvis.y - Math.cos(lean)*24};
+  const head = {x: chest.x + Math.sin(lean)*13, y: chest.y - Math.cos(lean)*13};
+  const draw = (part, jx, jy, ang, sx, sy) => {
+    ctx.save(); ctx.translate(jx,jy); ctx.rotate(ang); ctx.scale(sx||1, sy||1);
+    ctx.drawImage(part.c, -part.ax, -part.ay); ctx.restore();
+  };
+  const hipL = {x: pelvis.x-5, y: pelvis.y+2};
+  const hipR = {x: pelvis.x+5, y: pelvis.y+2};
+  const shL = {x: chest.x-8, y: chest.y+3};
+  const shR = {x: chest.x+8, y: chest.y+3};
+  const leg = (hip, thighA, kneeA, footA) => {
+    const knee = {x: hip.x + Math.sin(thighA)*21, y: hip.y + Math.cos(thighA)*21};
+    const ankle = {x: knee.x + Math.sin(thighA+kneeA)*20, y: knee.y + Math.cos(thighA+kneeA)*20};
+    draw(ch.thigh, hip.x, hip.y, thighA);
+    draw(ch.shin, knee.x, knee.y, thighA+kneeA);
+    draw(ch.foot, ankle.x, ankle.y, footA);
+  };
+  const arm = (sh, upA, foreA) => {
+    const elbow = {x: sh.x + Math.sin(upA)*17, y: sh.y + Math.cos(upA)*17};
+    const hand = {x: elbow.x + Math.sin(upA+foreA)*16, y: elbow.y + Math.cos(upA+foreA)*16};
+    draw(ch.armU, sh.x, sh.y, upA);
+    draw(ch.armF, elbow.x, elbow.y, upA+foreA);
+    return hand;
+  };
+  // scabbard at back hip
+  if (ch.scabbard) {
+    ctx.save(); ctx.translate(pelvis.x-7, pelvis.y+2); ctx.rotate(2.62);
+    ctx.drawImage(ch.scabbard.c, -ch.scabbard.ax, -ch.scabbard.ay); ctx.restore();
+  }
+  leg(hipL, 0.16, -0.18, 0.02);
+  arm(shL, -0.25, -0.2);
+  draw(ch.skirt, pelvis.x, pelvis.y+1, 0);
+  draw(ch.torso, pelvis.x, pelvis.y, lean);
+  draw(ch.shoulder, shL.x, shL.y, 0.2);
+  draw(ch.shoulder, shR.x, shR.y, -0.15);
+  draw(ch.head, head.x, head.y, lean+0.02);
+  const hand = arm(shR, 0.55, 0.15);
+  // katana in hand pointing down-right
+  draw(ch.weapon, hand.x, hand.y, 1.15);
+  leg(hipR, -0.12, 0.05, 0);
+  // scarf
+  ctx.strokeStyle = ch.scarf; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(chest.x-3, chest.y-2);
+  ctx.quadraticCurveTo(-22, chest.y+6, -30, chest.y+22); ctx.stroke();
+  ctx.restore();
+}
+drawChar(BS.art.chars.player, 110, 1.0, false);
+drawChar(BS.art.chars.player, 190, 1.15, true);
+drawChar(BS.art.chars.ronin, 280, 1.0, false);
+drawChar(BS.art.chars.ninja, 345, 1.0, false);
+drawChar(BS.art.chars.brute, 420, 1.0, false);
+drawChar(BS.art.chars.archer, 260, 1.0, true);
+drawChar(BS.art.chars.boss, 470, 0.9, false);
+ctx.drawImage(bg.fore, 300, 0);
+ctx.drawImage(bg.vignette, 0, 0);
+</script>
+</body>
+</html>

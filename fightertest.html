@@ -1,0 +1,39 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>poses</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{width:1280px;height:720px;image-rendering:pixelated}</style></head>
+<body><canvas id="c" width="512" height="288"></canvas>
+<script src="js/util.js"></script><script src="js/audio.js"></script><script src="js/art.js"></script><script src="js/effects.js"></script><script src="js/fighter.js"></script>
+<script>
+BS.art.buildAll();
+const bg=BS.art.buildBackground();
+const ctx=document.getElementById('c').getContext('2d');
+ctx.imageSmoothingEnabled=false;
+function drawScene(){
+  ctx.drawImage(bg.sky,0,0);
+  ctx.drawImage(bg.far,-40,0);
+  ctx.drawImage(bg.mid,-180,0);
+  ctx.drawImage(bg.ground,-420,0);
+  ctx.drawImage(bg.fore,0,0);
+}
+drawScene();
+ctx.fillStyle='rgba(5,5,9,0.45)';ctx.fillRect(0,0,512,288);
+const stub={effects:{drawTrail(){}},worldW:1560};
+const f=new BS.Fighter('player',0,stub);
+const poses=[
+ ['IDLE', BS.basePose()],
+ ['P1 WIND', BS.sampleKeys(BS.moves.p1.pose,0.07,BS.moves.p1.dur)],
+ ['P1 CUT', BS.sampleKeys(BS.moves.p1.pose,0.15,BS.moves.p1.dur)],
+ ['P2 CUT', BS.sampleKeys(BS.moves.p2.pose,0.15,BS.moves.p2.dur)],
+ ['P3 CUT', BS.sampleKeys(BS.moves.p3.pose,0.18,BS.moves.p3.dur)],
+ ['HEAVY', BS.sampleKeys(BS.moves.heavy.pose,0.4,BS.moves.heavy.dur)],
+ ['DASH', BS.sampleKeys(BS.moves.dashAtk.pose,0.1,BS.moves.dashAtk.dur)],
+];
+const xs=[44,112,180,248,316,390,464];
+poses.forEach((p,i)=>{
+  f.pose=p[1]; f.skel=BS.skeleton(f.pose); f.updateScarf(0.016); f.facing=1;
+  ctx.fillStyle='rgba(0,0,0,0.5)';ctx.beginPath();ctx.ellipse(xs[i],238,22,5,0,0,Math.PI*2);ctx.fill();
+  f.drawBody(ctx,xs[i],f.pose,1,1,'idle',false);
+  BS.art.drawText(ctx,p[0],xs[i],268,1,'#c9bda4','center');
+});
+</script>
+</body></html>
