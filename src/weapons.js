@@ -113,9 +113,9 @@ export class WeaponSystem {
     add(new THREE.BoxGeometry(0.085, 0.1, 0.18), gloveMat, 0, -0.07, -0.35);
     add(new THREE.BoxGeometry(0.08, 0.09, 0.15), gloveMat, 0, -0.08, 0.25);
 
-    g.position.set(0.23, -0.18, -0.58);
+    g.position.set(0.25, -0.19, -0.62);
     g.rotation.set(0.01, 0.04, 0.02);
-    g.scale.setScalar(0.38);
+    g.scale.setScalar(0.33);
     g.traverse(o => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = false; } });
     this.camera.add(g);
     if (!this.camera.parent) this.scene.add(this.camera);
@@ -424,7 +424,7 @@ export class WeaponSystem {
     const p = this.game.player;
     const hidden = p.aiming || this.game.cine.active;
     this.viewmodel.visible = this.visible && !hidden;
-    this.viewmodel.position.set(0.23, -0.18, -0.58);
+    this.viewmodel.position.set(0.25, -0.19, -0.62);
     this.viewmodel.rotation.set(0.01, 0.04, 0.02);
     if (this.reloading) {
       const t = 1 - this.reloadTimer / this.reloadTotal;
